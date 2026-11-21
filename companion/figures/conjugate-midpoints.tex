@@ -1,0 +1,111 @@
+\documentclass[border=3pt]{standalone}
+\input{style}
+\usepackage{pgfplotstable}
+\usetikzlibrary{shapes.geometric}
+\pgfplotstableread{conjugate-midpoints.dat}\pairdata
+\newcommand{\datapoint}[3]{%
+  \pgfplotstablegetelem{#2}{#3Re}\of{\pairdata}%
+  \let\pointreal\pgfplotsretval
+  \pgfplotstablegetelem{#2}{#3Im}\of{\pairdata}%
+  \coordinate (#1) at (\pointreal,\pgfplotsretval);}
+\newcommand{\printvalue}[3][]{%
+  \pgfplotstablegetelem{#2}{#3}\of{\pairdata}%
+  \pgfmathprintnumber[fixed,fixed zerofill,#1]{\pgfplotsretval}}
+\newcommand{\complexvalue}[3]{%
+  \printvalue[precision=#3]{#1}{#2Re}%
+  \printvalue[precision=#3,showpos]{#1}{#2Im}i}
+\tikzset{
+  heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\large,text=ink},
+  tick/.style={inner sep=.6pt,font=\sffamily\footnotesize,text=muted},
+  axisname/.style={inner sep=.6pt,font=\sffamily\footnotesize,text=muted},
+  value/.style={fill=white,inner sep=1.2pt,font=\small},
+  axisline/.style={-{Stealth[length=1.7mm,width=1.35mm]},muted,line width=.6pt},
+  joinpoints/.style={draw=muted,line width=.85pt,dash pattern=on 2.5pt off 1.8pt},
+  midpoint/.style={diamond,fill=ink,draw=white,line width=.5pt,inner sep=0pt,minimum size=6.5pt}
+}
+\newcommand{\plotpairmarkers}[3]{%
+  \draw[joinpoints] (#1)--(#2);
+  \fill[sea] (#1) circle[radius=2.8pt];
+  \filldraw[fill=white,draw=clay,line width=1.05pt] (#2) circle[radius=2.5pt];
+  \node[midpoint] at (#3) {};
+}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (17.35,9.46);
+  \fill[white] (0,0) rectangle (17.35,9.46);
+
+  \node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{18}{20}\selectfont]
+    at (.32,9.04) {A conjugate pair before and after the Mellin transform};
+  \node[anchor=west,inner sep=0pt,font=\sffamily\fontsize{11}{13}\selectfont]
+    at (.32,8.38) {The character $\psi$ modulo $5$ has $\psi(2)=i$ and $\bar\psi(2)=-i$.
+    Diamonds mark the midpoints.};
+  \draw[rulegray,line width=.48pt] (.32,8.00)--(17.03,8.00);
+
+  \node[heading] at (.32,7.54) {Ramp values at $x=8$};
+  \node[heading] at (8.92,7.54) {Transforms at $s=2+i$};
+
+  \begin{scope}[shift={(1.16,4.86)},x=8.4cm,y=8.4cm]
+    \foreach \q in {.2,.4,.6}{
+      \draw[rulegray!65,line width=.30pt] (\q,-.218)--(\q,.218);
+      \draw[muted,line width=.40pt] (\q,-.005)--(\q,.005);
+      \node[tick,below=2.2pt] at (\q,0) {$0\q$};
+    }
+    \foreach \q/\t in {-.2/{-0.2},.2/{0.2}}{
+      \draw[rulegray!65,line width=.30pt] (0,\q)--(.79,\q);
+      \node[tick,left=2pt] at (0,\q) {$\t$};
+    }
+    \draw[axisline] (-.035,0)--(.825,0);
+    \draw[axisline] (0,-.232)--(0,.247);
+    \node[tick,below left=2.1pt] at (0,0) {$0$};
+    \node[axisname,anchor=south west] at (.008,.232) {Imaginary part};
+    \node[axisname,anchor=north east] at (.821,-.009) {Real part};
+    \datapoint{G}{0}{ramp}
+    \datapoint{B}{1}{ramp}
+    \datapoint{M}{2}{ramp}
+    \plotpairmarkers{G}{B}{M}
+    \node[value,anchor=east,text=clay] at ([xshift=-5.5pt]B)
+      {$G_{\bar\psi}(8)\approx \complexvalue{1}{ramp}{3}$};
+    \node[value,anchor=south east,text=ink] at ([xshift=-3pt,yshift=2.6pt]M)
+      {$\operatorname{Re}G_\psi(8)\approx \printvalue[precision=3]{2}{rampRe}$};
+    \node[value,anchor=east,text=sea] at ([xshift=-5.5pt]G)
+      {$G_\psi(8)\approx \complexvalue{0}{ramp}{3}$};
+  \end{scope}
+
+  \begin{scope}[shift={(9.93,6.43)},x=27cm,y=27cm]
+    \foreach \q/\t in {.05/{0.05},.10/{0.10},.15/{0.15}}{
+      \draw[rulegray!65,line width=.30pt] (\q,-.132)--(\q,.012);
+      \draw[muted,line width=.4pt] (\q,-.0015)--(\q,.0015);
+      \node[tick,above=2.4pt] at (\q,0) {$\t$};
+    }
+    \foreach \q/\t in {-.05/{-0.05},-.10/{-0.10}}{
+      \draw[rulegray!65,line width=.30pt] (0,\q)--(.237,\q);
+      \node[tick,left=2pt] at (0,\q) {$\t$};
+    }
+    \draw[axisline] (-.012,0)--(.25,0);
+    \draw[axisline] (0,-.135)--(0,.022);
+    \node[tick,above left=2.1pt] at (0,0) {$0$};
+    \node[axisname,anchor=south west] at (.002,.019) {Imaginary part};
+    \node[axisname,anchor=south east] at (.251,.002) {Real part};
+    \datapoint{TG}{0}{transform}
+    \datapoint{TB}{1}{transform}
+    \datapoint{TM}{2}{transform}
+    \plotpairmarkers{TG}{TB}{TM}
+    \node[value,anchor=west,text=clay] at ([xshift=4pt]TB)
+      {$\widehat G_{\bar\psi}(s)\approx \complexvalue{1}{transform}{4}$};
+    \node[value,anchor=west,text=ink] at ([xshift=5pt]TM)
+      {$\widehat{\operatorname{Re}G_\psi}(s)\approx \complexvalue{2}{transform}{4}$};
+    \node[value,anchor=west,text=sea] at ([xshift=4pt]TG)
+      {$\widehat G_\psi(s)\approx \complexvalue{0}{transform}{4}$};
+  \end{scope}
+
+  \draw[rulegray,line width=.48pt] (.32,2.58)--(17.03,2.58);
+  \node[anchor=west,inner sep=0pt,font=\sffamily\fontsize{11}{14}\selectfont]
+    at (.32,2.19) {The transform uses all $x\ge1$. Both ramps are integrated against the same kernel $x^{-s-1}$.};
+  \node[inner sep=0pt,font=\normalsize] at (8.65,1.00) {$\displaystyle
+     \underbrace{\int_1^\infty \frac{G_\psi(x)+G_{\bar\psi}(x)}{2}\,x^{-s-1}\,dx}
+         _{\text{\sffamily average at each $x$, then transform}}
+      \;=\;
+     \underbrace{\frac{\widehat G_\psi(s)+\widehat G_{\bar\psi}(s)}{2}}
+         _{\text{\sffamily transform both ramps, then average}}$};
+\end{tikzpicture}
+\end{document}

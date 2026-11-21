@@ -1,0 +1,17 @@
+\documentclass[border=3pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[companion,width=14cm,height=1.55cm,scale only axis,
+  xmin=0,xmax=6.5,ymin=0,ymax=1.14,xtick={0,1.25,4,5,6},ytick={0,1},
+  grid=none,axis on top,ylabel={weight / peak},xlabel={$u$},
+  xlabel style={at={(axis description cs:1.012,0)},anchor=west}]
+\path[fill=wash] (axis cs:4,0) rectangle (axis cs:6,1.14);
+\draw[draw=rulegray,line width=.3pt,densely dashed] (axis cs:0,1)--(axis cs:6.5,1);
+\addplot[sea,line width=1.2pt] table[x=u,y=k420] {kernel-peaks.dat};
+\addplot[clay,line width=1.1pt,densely dashed] table[x=u,y=k1680] {kernel-peaks.dat};
+\node[anchor=west,text=sea] at (axis cs:1.39,.85) {$k=420$};
+\node[anchor=west,text=clay] at (axis cs:5.2,.85) {$k=1680$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

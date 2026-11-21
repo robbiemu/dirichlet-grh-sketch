@@ -1,0 +1,40 @@
+\documentclass[border=3pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[
+  x=6.5cm,y=2.10cm,
+  region/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\small,text=ink},
+  note/.style={inner sep=1pt,font=\sffamily\small,text=ink},
+  mathlabel/.style={inner sep=1pt,font=\small},
+  axis/.style={draw=muted,line width=.6pt,-{Stealth[length=1.65mm]}}]
+% Use the strip, critical line and hypothetical zero from the earlier s-plane figures.
+\fill[wash] (0,-.43) rectangle (1,.96);
+\draw[muted,densely dashed,line width=.55pt] (1,-.43)--(1,.96);
+\draw[sea,line width=.95pt] (.5,-.43)--(.5,.96);
+\draw[axis] (-.065,0)--(2.13,0) node[above left,mathlabel] {$\operatorname{Re}s$};
+\draw[axis] (0,-.43)--(0,1.015) node[left=2pt,mathlabel] {$\operatorname{Im}s$};
+\foreach \x/\tick in {0/0,.5/{1/2},1/1}{
+  \draw[muted,line width=.55pt] (\x,-.035)--(\x,.035);
+  \node[mathlabel,below left=1.5pt] at (\x,0) {$\tick$};}
+\draw[muted,line width=.5pt] (-.012,.5)--(.012,.5);
+\node[mathlabel,anchor=east] at (-.016,.5) {$\tfrac12$};
+
+\node[region] at (.045,.80) {Critical strip};
+\node[note,anchor=north west,align=left] at (.042,.65)
+  {Use the continued\\formula here.};
+\node[note,anchor=east,text=sea] at (.49,-.29) {critical line};
+
+\coordinate (rho) at (.75,.5);
+\fill[clay] (rho) circle[radius=2.4pt];
+\node[note,anchor=south,text=clay] at (.75,.75) {Suppose $L(\rho,\chi)=0$.};
+\node[mathlabel,anchor=south,text=clay] at (.75,.54) {$\rho=\tfrac34+\tfrac i2$};
+\node[mathlabel,anchor=north,text=clay] at (.75,.45) {$\widehat G_\chi$};
+
+\node[region] at (1.15,.78) {Half-plane $\operatorname{Re}s>1$};
+\node[note,anchor=west] at (1.148,.52) {Compute the ramp's Mellin integral here.};
+
+\fill[ink] (1,0) circle[radius=2.2pt];
+\draw[muted,line width=.55pt] (1.014,-.045)--(1.08,-.27)--(1.125,-.27);
+\node[note,anchor=west] at (1.13,-.27) {Centering cancels the singular part at $s=1$.};
+\end{tikzpicture}
+\end{document}

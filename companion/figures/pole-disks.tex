@@ -1,0 +1,78 @@
+\documentclass[border=2pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[
+  question/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\large,text=ink},
+  heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\normalsize,text=ink},
+  body/.style={anchor=west,inner sep=0pt,font=\sffamily\small,text=ink},
+  note/.style={inner sep=1pt,font=\sffamily\footnotesize,text=muted,align=left},
+  mathlabel/.style={inner sep=1.4pt,font=\small,text=ink},
+  realaxis/.style={draw=muted!80,line width=.5pt,-{Stealth[length=1.5mm]}},
+  active/.style={draw=sea,line width=1pt},
+  comparison/.style={draw=muted,line width=.8pt,dash pattern=on 3pt off 2pt},
+  leader/.style={draw=muted,line width=.5pt},
+  pole/.style={draw=clay,line width=1.4pt,line cap=round}]
+\newcommand{\markpole}[1]{%
+  \draw[pole] ([xshift=-2.3pt,yshift=-2.3pt]#1)--([xshift=2.3pt,yshift=2.3pt]#1)
+              ([xshift=-2.3pt,yshift=2.3pt]#1)--([xshift=2.3pt,yshift=-2.3pt]#1);}
+\newcommand{\markcenter}[1]{\filldraw[fill=sea,draw=white,line width=.4pt] (#1) circle[radius=2.25pt];}
+
+\path[use as bounding box] (0,0) rectangle (15.35,6.70);
+\node[question] at (.05,6.48) {Where can we measure a pole's effect so it survives the window test?};
+\node[body] at (.05,6.04) {With $z=\sigma+it$, the test is $|A_k(z)|+\operatorname{Re} A_k(\sigma)$. A negative second term could offset the first.};
+\draw[rulegray,line width=.45pt] (.05,5.79)--(15.30,5.79);
+\node[heading] at (.05,5.49) {1\enspace The shifted term dominates};
+\node[heading] at (7.97,5.49) {2\enspace The two terms add};
+
+% Equal horizontal and vertical units keep distances and tangency Euclidean.
+\begin{scope}[shift={(2.90,2.42)},x=.82cm,y=.82cm]
+  \def\rad{1.70}
+  \coordinate (S) at (0,0);
+  \coordinate (Z) at (0,1.48);
+  \coordinate (P) at (-1.45,1.32);
+  \coordinate (Pbar) at (-1.45,-1.32);
+  \fill[wash] (Z) circle[radius=\rad];
+  \draw[comparison] (S) circle[radius=\rad];
+  \draw[active] (Z) circle[radius=\rad];
+  \draw[realaxis] (-2.36,0)--(2.22,0) node[right,note] {$\operatorname{Re}s$};
+  \draw[draw=sea,line width=1.1pt,-{Stealth[length=2mm]}] (0,.10)--(0,1.37);
+  \draw[draw=ink,line width=.65pt] (P)--(Z) node[midway,below,mathlabel] {$d$};
+  \draw[draw=sea,line width=.55pt] (Z)--++(120:\rad)
+    node[midway,left,mathlabel,text=sea] {$r$};
+  \markpole{P} \markpole{Pbar}
+  \markcenter{S} \markcenter{Z}
+  \node[mathlabel,anchor=east,text=clay] at (-1.77,1.40) {$\rho$};
+  \node[mathlabel,below left=1pt,text=clay] at (Pbar) {$\bar\rho$};
+  \node[mathlabel,above left=1pt] at (S) {$\sigma$};
+  \node[mathlabel,anchor=west] at (.13,1.32) {$z$};
+  \draw[leader] (1.47,2.33)--(1.90,2.64)--(2.22,2.64);
+  \node[note,anchor=west] at (2.26,2.64) {One pole inside};
+  \draw[leader] (1.47,-.85)--(1.90,-1.06)--(2.22,-1.06);
+  \node[note,anchor=west] at (2.26,-1.06) {No poles inside};
+\end{scope}
+
+\begin{scope}[shift={(12.08,2.42)},x=.82cm,y=.82cm]
+  \def\nearest{1.45}
+  \coordinate (R) at (0,0);
+  \coordinate (B) at (-\nearest,0);
+  \fill[warm] (-4.91,-1.68) rectangle (-\nearest,2.42);
+  \draw[clay,densely dotted,line width=.7pt] (-\nearest,-1.68)--(-\nearest,2.42);
+  \draw[comparison] (R) circle[radius=\nearest];
+  \draw[realaxis] (-4.91,0)--(2.34,0) node[right,note] {$\operatorname{Re}s$};
+  \draw[draw=ink,line width=.7pt] (B)--(R) node[midway,above,mathlabel] {$D$};
+  \node[note,anchor=west,text=clay] at (-4.72,-.72) {All poles lie in this\\shaded half-plane.};
+  \node[note,anchor=west,text=clay] (contact) at (-4.91,2.94)
+    {Only here can the\\circle reach a pole.};
+  \draw[clay,line width=.6pt,-{Stealth[length=1.8mm]}]
+    ([xshift=2pt]contact.east)--(-1.89,2.94)--(-1.52,.18);
+  \markpole{B} \markcenter{R}
+  \node[mathlabel,anchor=west,text=clay] at (-1.33,-.35) {$\beta$};
+  \node[mathlabel,below right] at (R) {$z=\sigma$};
+\end{scope}
+
+\node[body] at (.05,.67) {As $k$ grows, the term at $z$ outweighs};
+\node[body] at (.05,.27) {the term at the real center $\sigma$.};
+\node[body] at (7.97,.67) {The real pole has positive residue. At $t=0$,};
+\node[body] at (7.97,.27) {its positive contribution counts twice.};
+\end{tikzpicture}
+\end{document}
